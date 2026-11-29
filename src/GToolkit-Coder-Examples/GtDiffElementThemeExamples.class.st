@@ -258,16 +258,6 @@ GtDiffElementThemeExamples >> livePaletteModificationUpdatesDiff [
 ]
 
 { #category : #examples }
-GtDiffElementThemeExamples >> nearWhiteTheme [
-	<gtExample>
-	| theme |
-	theme := BrGlamorousNearWhiteTheme new.
-	self assert: theme diffElement class = GtDiffElementLightTheme.
-	self assertCurrentPaletteFor: theme.
-	^ theme
-]
-
-{ #category : #examples }
 GtDiffElementThemeExamples >> replaceDiffSubTheme [
 	<gtExample>
 	| theme original replacement color |
