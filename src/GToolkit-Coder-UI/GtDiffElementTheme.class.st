@@ -20,6 +20,11 @@ Class {
 	#category : #'GToolkit-Coder-UI-Diff'
 }
 
+{ #category : #testing }
+GtDiffElementTheme class >> isAbstract [
+	^ self == GtDiffElementTheme
+]
+
 { #category : #accessing }
 GtDiffElementTheme >> addedLineBackgroundColor [
 	^ addedLineBackgroundColor
