@@ -191,8 +191,10 @@ GtCoderPackagesTreeElement >> newTagFor: aPackage inElement: elem [
 
 { #category : #initialization }
 GtCoderPackagesTreeElement >> onDropClassesOnPackageOrTag: anItemsDroppedEvent [
-	| aPackageOrTag aModel compositeChange someRefactorings aPromise |
+	| aPackageOrTag tagName aModel compositeChange someRefactorings aPromise |
 	aPackageOrTag := anItemsDroppedEvent currentTarget packageOrTag.
+	tagName := ((aPackageOrTag isKindOf: PackageTag)
+			and: [ aPackageOrTag isRoot not ]) ifTrue: [ aPackageOrTag name ].
 	aModel := Smalltalk createRbNamespace
 			onEnvironment: GtRBPushDownMethodRefactoring new defaultEnvironment.
 
@@ -204,12 +206,11 @@ GtCoderPackagesTreeElement >> onDropClassesOnPackageOrTag: anItemsDroppedEvent [
 				GtRBMoveClassToPackageRefactoring
 					model: aModel
 					move: eachClass name
-					to: aPackageOrTag categoryName ].
+					toPackage: aPackageOrTag packageName
+					tag: tagName ].
 
 	someRefactorings do: #primitiveExecute.
-	compositeChange := aModel changes.	
-	
-	"We use 1 threshold to keep coders with the same selected package."
+	compositeChange := aModel changes.	"We use 1 threshold to keep coders with the same selected package."
 	aPromise := compositeChange gtExecuteWithNotificationThreshold: 1 in: self.
 	self enqueueTask: (BlPromiseTask new promise: aPromise)
 ]
