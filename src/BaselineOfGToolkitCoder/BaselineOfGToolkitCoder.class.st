@@ -75,11 +75,5 @@ BaselineOfGToolkitCoder >> baseline: spec [
 					with: [ spec
 							requires: #('GToolkit-Coder' 'GToolkit-Coder-UI' 'GToolkit-Coder-AddOns' 'GToolkit-Coder-Examples-SystemS1' 'GToolkit4Magritte') ].
 							
-			self 
-				forPharo13AndNewer: [] 
-				forOlder: [
-					spec package: 'GToolkit-Coder-Pharo12Extensions' with: [ 
-						spec requires: #('GToolkit-Coder-Extensions') ] ]
-							
 		]
 ]

@@ -9,9 +9,8 @@ GtExpandedCoderElementWithRustTextEditorStencil >> defaultElement [
 	<return: #BlElement>
 	^ GtSourceCoderExpandedContentElement new
 		initializeEditorElement: (GtTextEditorElement new
-			defaultFontName: 'Source Code Pro';
-			defaultFontSize: 14;
-			defaultForeground: Color black;
-			in: [ :anEditor | anEditor privateEditorHandle enableInMemoryCommandsRecorder ];
-			yourself)
+				defaultFont: BlTheme default editor defaultCodeFont;
+				defaultForeground: Color black;
+				in: [ :anEditor | anEditor privateEditorHandle enableInMemoryCommandsRecorder ];
+				yourself)
 ]
