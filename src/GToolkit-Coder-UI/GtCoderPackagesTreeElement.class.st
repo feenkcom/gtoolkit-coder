@@ -192,6 +192,7 @@ GtCoderPackagesTreeElement >> newTagFor: aPackage inElement: elem [
 { #category : #initialization }
 GtCoderPackagesTreeElement >> onDropClassesOnPackageOrTag: anItemsDroppedEvent [
 	| aPackageOrTag tagName aModel compositeChange someRefactorings aPromise |
+	anItemsDroppedEvent items ifEmpty: [ ^ self ].
 	aPackageOrTag := anItemsDroppedEvent currentTarget packageOrTag.
 	tagName := ((aPackageOrTag isKindOf: PackageTag)
 			and: [ aPackageOrTag isRoot not ]) ifTrue: [ aPackageOrTag name ].
