@@ -62,38 +62,42 @@ GtDiffElement class >> onDiffWithoutScrolling: aDiffBuilder [
 
 { #category : #accessing }
 GtDiffElement >> change: aCompositeDiffChange [
-	| text |
+	| text fromLineEnds toLineEnds |
 	deletedLines := Set new.
 	insertedLines := Set new.
-	aCompositeDiffChange
-		deletionChangesDo: [ :each | 
+	fromLineEnds := self lineEndsOf: aCompositeDiffChange from.
+	toLineEnds := self lineEndsOf: aCompositeDiffChange to.
+	aCompositeDiffChange deletionChangesDo: 
+			[:each |
 			each isEmpty
-				ifFalse: [ deletedLines
-						addAll: ((aCompositeDiffChange from lineNumberCorrespondingToIndex: each startIndex)
-								to: (aCompositeDiffChange from lineNumberCorrespondingToIndex: each stopIndex)) ] ].
-	aCompositeDiffChange
-		insertionChangesDo: [ :each | 
+				ifFalse: 
+					[deletedLines
+						addAll: ((self lineNumberAt: each startIndex in: fromLineEnds)
+								to: (self lineNumberAt: each stopIndex in: fromLineEnds))]].
+	aCompositeDiffChange insertionChangesDo: 
+			[:each |
 			each isEmpty
-				ifFalse: [ insertedLines
-						addAll: ((aCompositeDiffChange to lineNumberCorrespondingToIndex: each startIndex)
-								to: (aCompositeDiffChange to lineNumberCorrespondingToIndex: each stopIndex)) ] ].
+				ifFalse: 
+					[insertedLines addAll: ((self lineNumberAt: each startIndex in: toLineEnds)
+								to: (self lineNumberAt: each stopIndex in: toLineEnds))]].
 	text := aCompositeDiffChange from asRopedText glamorousCodeFont.
-	aCompositeDiffChange
-		deletionChangesDo: [ :each | 
+	aCompositeDiffChange deletionChangesDo: 
+			[:each |
 			self
 				highlightChange: each
 				in: text
-				color: (each highlightColorForTheme: self theme) ].
+				color: (each highlightColorForTheme: self theme)].
 	leftElement text: text.
 	text := aCompositeDiffChange to asRopedText glamorousCodeFont.
-	aCompositeDiffChange
-		insertionChangesDo: [ :each | 
+	aCompositeDiffChange insertionChangesDo: 
+			[:each |
 			self
 				highlightChange: each
 				in: text
-				color: (each highlightColorForTheme: self theme) ].
+				color: (each highlightColorForTheme: self theme)].
 	rightElement text: text.
-	syncScrollRanges := GtSyncScrollRanges createFromChange: aCompositeDiffChange.
+	syncScrollRanges := GtSyncScrollRanges
+				createFromChange: aCompositeDiffChange.
 	self updateRibbonPaths.
 	self updateProgressLabel
 ]
@@ -346,6 +350,30 @@ GtDiffElement >> leftTopFor: anInteger [
 		ifTrue: [ element bounds bottom ]
 		ifFalse: [ element bounds top ]) + leftElement bounds inParent inParent top
 		max: leftElement bounds inParent inParent top
+]
+
+{ #category : #private }
+GtDiffElement >> lineEndsOf: aString [
+	| lineEnds |
+	lineEnds := OrderedCollection new.
+	aString
+		lineIndicesDo: [:start :endWithoutDelimiters :end | lineEnds add: end].
+	^lineEnds asArray
+]
+
+{ #category : #private }
+GtDiffElement >> lineNumberAt: anIndex in: lineEnds [
+	| low high |
+	(lineEnds isEmpty or: [anIndex > lineEnds last]) ifTrue: [^lineEnds size].
+	low := 1.
+	high := lineEnds size.
+	[low < high] whileTrue: 
+			[| middle |
+			middle := (low + high) // 2.
+			anIndex <= (lineEnds at: middle)
+				ifTrue: [high := middle]
+				ifFalse: [low := middle + 1]].
+	^low
 ]
 
 { #category : #accessing }
