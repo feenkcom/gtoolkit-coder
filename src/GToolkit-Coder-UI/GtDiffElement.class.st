@@ -77,7 +77,7 @@ GtDiffElement >> change: aCompositeDiffChange [
 				ifFalse: [ insertedLines
 						addAll: ((aCompositeDiffChange to lineNumberCorrespondingToIndex: each startIndex)
 								to: (aCompositeDiffChange to lineNumberCorrespondingToIndex: each stopIndex)) ] ].
-	text := aCompositeDiffChange from asRopedText glamorousCodeFont.
+	text := aCompositeDiffChange from asRopedText.
 	aCompositeDiffChange
 		deletionChangesDo: [ :each | 
 			self
@@ -85,7 +85,7 @@ GtDiffElement >> change: aCompositeDiffChange [
 				in: text
 				color: (each highlightColorForTheme: self theme) ].
 	leftElement text: text.
-	text := aCompositeDiffChange to asRopedText glamorousCodeFont.
+	text := aCompositeDiffChange to asRopedText.
 	aCompositeDiffChange
 		insertionChangesDo: [ :each | 
 			self
