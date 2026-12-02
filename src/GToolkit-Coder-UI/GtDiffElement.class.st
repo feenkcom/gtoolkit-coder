@@ -62,38 +62,42 @@ GtDiffElement class >> onDiffWithoutScrolling: aDiffBuilder [
 
 { #category : #accessing }
 GtDiffElement >> change: aCompositeDiffChange [
-	| text |
+	| text fromLineEnds toLineEnds |
 	deletedLines := Set new.
 	insertedLines := Set new.
-	aCompositeDiffChange
-		deletionChangesDo: [ :each | 
+	fromLineEnds := self lineEndsOf: aCompositeDiffChange from.
+	toLineEnds := self lineEndsOf: aCompositeDiffChange to.
+	aCompositeDiffChange deletionChangesDo: 
+			[:each |
 			each isEmpty
-				ifFalse: [ deletedLines
-						addAll: ((aCompositeDiffChange from lineNumberCorrespondingToIndex: each startIndex)
-								to: (aCompositeDiffChange from lineNumberCorrespondingToIndex: each stopIndex)) ] ].
-	aCompositeDiffChange
-		insertionChangesDo: [ :each | 
+				ifFalse: 
+					[deletedLines
+						addAll: ((self lineNumberAt: each startIndex in: fromLineEnds)
+								to: (self lineNumberAt: each stopIndex in: fromLineEnds))]].
+	aCompositeDiffChange insertionChangesDo: 
+			[:each |
 			each isEmpty
-				ifFalse: [ insertedLines
-						addAll: ((aCompositeDiffChange to lineNumberCorrespondingToIndex: each startIndex)
-								to: (aCompositeDiffChange to lineNumberCorrespondingToIndex: each stopIndex)) ] ].
+				ifFalse: 
+					[insertedLines addAll: ((self lineNumberAt: each startIndex in: toLineEnds)
+								to: (self lineNumberAt: each stopIndex in: toLineEnds))]].
 	text := aCompositeDiffChange from asRopedText.
-	aCompositeDiffChange
-		deletionChangesDo: [ :each | 
+	aCompositeDiffChange deletionChangesDo: 
+			[:each |
 			self
 				highlightChange: each
 				in: text
-				color: (each highlightColorForTheme: self theme) ].
+				color: (each highlightColorForTheme: self theme)].
 	leftElement text: text.
 	text := aCompositeDiffChange to asRopedText.
-	aCompositeDiffChange
-		insertionChangesDo: [ :each | 
+	aCompositeDiffChange insertionChangesDo: 
+			[:each |
 			self
 				highlightChange: each
 				in: text
-				color: (each highlightColorForTheme: self theme) ].
+				color: (each highlightColorForTheme: self theme)].
 	rightElement text: text.
-	syncScrollRanges := GtSyncScrollRanges createFromChange: aCompositeDiffChange.
+	syncScrollRanges := GtSyncScrollRanges
+				createFromChange: aCompositeDiffChange.
 	self updateRibbonPaths.
 	self updateProgressLabel
 ]
