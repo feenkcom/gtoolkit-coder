@@ -348,6 +348,30 @@ GtDiffElement >> leftTopFor: anInteger [
 		max: leftElement bounds inParent inParent top
 ]
 
+{ #category : #private }
+GtDiffElement >> lineEndsOf: aString [
+	| lineEnds |
+	lineEnds := OrderedCollection new.
+	aString
+		lineIndicesDo: [:start :endWithoutDelimiters :end | lineEnds add: end].
+	^lineEnds asArray
+]
+
+{ #category : #private }
+GtDiffElement >> lineNumberAt: anIndex in: lineEnds [
+	| low high |
+	(lineEnds isEmpty or: [anIndex > lineEnds last]) ifTrue: [^lineEnds size].
+	low := 1.
+	high := lineEnds size.
+	[low < high] whileTrue: 
+			[| middle |
+			middle := (low + high) // 2.
+			anIndex <= (lineEnds at: middle)
+				ifTrue: [high := middle]
+				ifFalse: [low := middle + 1]].
+	^low
+]
+
 { #category : #accessing }
 GtDiffElement >> moveButtonsToBottom [
 	buttonsElement removeFromParent.
