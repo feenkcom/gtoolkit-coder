@@ -42,7 +42,7 @@ GtDiffElementWithLabelStencil >> createPanesDiffElement [
 	diff := (GtDiffElement onChange: self change)
 			aptitude: GtDiffFlatAptitude;
 			vFitContentLimited;
-			beSmallSize;
+			"beSmallSize;"
 			fromLabel: self fromLabelText;
 			toLabel: self toLabelText;
 			moveButtonsToBottom.
