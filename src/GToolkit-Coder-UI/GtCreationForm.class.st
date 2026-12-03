@@ -216,7 +216,7 @@ GtCreationForm >> taggerStencilWithCompletion: aCompletionStrategy contextMenuCo
 						aLabel := BrEditor new fitContent
 								text: (aDescription displayStringFor: aTag name);
 								aptitude: (BrGlamorousEditableLabelAptitude new glamorousFormEditorCodeFontAndSize
-										defaultForeground: Color black);
+										editableBackground: aTagger theme default contentBackground);
 								addShortcut: (BlShortcutWithAction new
 										name: 'Move to previous form item';
 										description: 'Moves to the previous form item. If none is found, we cycle back to the last.';
@@ -254,11 +254,11 @@ GtCreationForm >> taggerStencilWithCompletion: aCompletionStrategy contextMenuCo
 															value: aLabel
 															value: aMemento ]) ] ]
 							ifNotNil: [ aLabel
-											addAptitude: (BrGlamorousWithExplicitContextMenuAptitude
-													menu: [ aContextMenuBlock
-															value: aTag name
-															value: aLabel
-															value: aMemento ]) ].
+									addAptitude: (BrGlamorousWithExplicitContextMenuAptitude
+											menu: [ aContextMenuBlock
+													value: aTag name
+													value: aLabel
+													value: aMemento ]) ].
 						aLabel ]).
 	aTagger
 		when: BrTaggerAddTagRequest
