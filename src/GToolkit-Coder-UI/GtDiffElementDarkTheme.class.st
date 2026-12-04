@@ -14,8 +14,8 @@ GtDiffElementDarkTheme >> initializeConstants [
 	self constantAt: #deletedTextBackgroundColor put: BrAntColors red8.
 	self constantAt: #addedLineBackgroundColor put: BrAntColors darkGreen0.
 	self constantAt: #addedTextBackgroundColor put: BrAntColors green8.
-	self constantAt: #unchangedSideBackgroundColor put: BrAntColors gray8.
-	self constantAt: #connectorBackgroundColor put: BrAntColors gray9.
+	self constantAt: #unchangedSideBackgroundColor put: BrAntColors gray10.
+	self constantAt: #connectorBackgroundColor put: BrAntColors gray10.
 	self constantAt: #borderColor put: BrAntColors gray8.
 	self constantAt: #editorBorderColor put: BrAntColors gray8.
 	self constantAt: #editorBackgroundColor put: BrAntColors gray9.
