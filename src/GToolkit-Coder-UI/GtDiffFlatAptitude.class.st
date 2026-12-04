@@ -36,8 +36,8 @@ GtDiffFlatAptitude >> newSeparatorLook [
 { #category : #private }
 GtDiffFlatAptitude >> newTextLook [
 	^ BrSizeAdjustmentAptitude new
-		normal: [ :aStyle | aStyle do: [ :aWidget | aWidget aptitude glamorousCodeSize ] after: [  ] ];
-		small: [ :aStyle | aStyle do: [ :aWidget | aWidget aptitude glamorousCodeSmallSize ] after: [  ] ];
-		tiny: [ :aStyle | aStyle do: [ :aWidget | aWidget aptitude glamorousCodeTinySize ] after: [  ] ];
-		mini: [ :aStyle | aStyle do: [ :aWidget | aWidget aptitude glamorousCodeMiniSize ] after: [  ] ]
+		normal: [ :aStyle :aTheme | aStyle do: [ :aWidget | aTheme editor defaultCodeFont fontSize ] after: [  ] ];
+		small: [ :aStyle :aTheme  | aStyle do: [ :aWidget | aTheme editor defaultCodeFont fontSize - 1] after: [  ] ];
+		tiny: [ :aStyle :aTheme  | aStyle do: [ :aWidget | aTheme editor defaultCodeFont fontSize - 2 ] after: [  ] ];
+		mini: [ :aStyle :aTheme  | aStyle do: [ :aWidget | aTheme editor defaultCodeFont fontSize - 4 ] after: [  ] ]
 ]
