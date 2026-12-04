@@ -111,8 +111,13 @@ GtCoderExpanderWithoutShadowAptitude >> initialize [
 	self
 		add: (BrLazyStyleCommonAptitude new
 				@ sidebar;
-				default: [ :aStyle | aStyle background: self borderPaint ];
-				focused: [ :aStyle | aStyle background: self borderFocusedPaint ]).
+				default: [ :aStyle :aTheme | 
+					aStyle
+						background: self borderPaint;
+						hExact: (aTheme button expanderWidth blocResolveNumberForTheme: aTheme) ];
+				focused: [ :aStyle :aTheme | 
+					aStyle
+						background: (borderFocusedPaint ifNil: [ aTheme button focusedFadedBackgroundColor ]) ]).
 
 	self addChangeAddChildAs: #(sidebar) with: [ sidebar ].
 	self addChangeAddChildAs: #(content) with: [ container ].
@@ -154,13 +159,17 @@ GtCoderExpanderWithoutShadowAptitude >> newToggle [
 	^ BlElement new
 		id: GtSourceCoderExpanderToggleId;
 		layout: BlLinearLayout horizontal;
-		padding: (BlInsets all: 4);
+		padding: (BlInsets
+				top: 4
+				left: 0
+				bottom: 4
+				right: 0);
 		constraintsDo: [ :c | 
-			c horizontal fitContent.
+			c horizontal matchParent.
 			c vertical matchParent ];
 		background: Color transparent;
 		when: BlClickEvent
-			do: [ :anEvent |
+			do: [ :anEvent | 
 				anEvent consumed: true.
 				self dispatchEvent: BrExpansionToggleWish new ]
 ]

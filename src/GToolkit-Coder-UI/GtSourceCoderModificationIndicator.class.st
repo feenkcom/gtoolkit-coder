@@ -6,6 +6,15 @@ Class {
 	#category : #'GToolkit-Coder-UI-Coder - Source'
 }
 
+{ #category : #'instance creation' }
+GtSourceCoderModificationIndicator class >> expanderMarginAptitude [
+	^ BrLazyStyleCommonAptitude new
+		default: [ :aStyle :aTheme | 
+			aStyle
+				margin: (BlInsets left: (aTheme button expanderWidth blocResolveNumberForTheme: aTheme)) ];
+		yourself
+]
+
 { #category : #'api - visibility' }
 GtSourceCoderModificationIndicator >> hide [
 	self visibility: BlVisibility gone
@@ -92,6 +101,5 @@ GtSourceCoderModificationIndicator >> withVerticalLeftIgnoredLayout [
 			c ignoreByLayout.
 			c ignored horizontal alignLeft.
 			c horizontal exact: 5.
-			c vertical matchParent.
-			c margin: (BlInsets left: 8) ]
+			c vertical matchParent ]
 ]
