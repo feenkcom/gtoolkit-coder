@@ -186,7 +186,10 @@ GtExpandableSourceCoderElement >> newExpandedElement [
 
 { #category : #'private - instance creation' }
 GtExpandableSourceCoderElement >> newModificationIndicator [
-	^ GtSourceCoderModificationIndicator new withVerticalLeftIgnoredLayout
+	^ GtSourceCoderModificationIndicator new
+		withVerticalLeftIgnoredLayout;
+		addAptitude: GtSourceCoderModificationIndicator expanderMarginAptitude;
+		yourself
 ]
 
 { #category : #private }

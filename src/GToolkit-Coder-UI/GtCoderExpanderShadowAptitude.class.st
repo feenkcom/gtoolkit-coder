@@ -25,13 +25,18 @@ GtCoderExpanderShadowAptitude >> initialize [
 	| aHoverState |
 	super initialize.
 
-	aHoverState := self class isWithPermanentShadows  
-		ifTrue: [ (self state hovered or: (self state expanded & self state unfocused)) ]
-		ifFalse: [ self state hovered and: self state unfocused ].
-	
+	aHoverState := self class isWithPermanentShadows
+			ifTrue: [ self state hovered or: self state expanded & self state unfocused ]
+			ifFalse: [ self state hovered and: self state unfocused ].
+
 	self
 		when: self state focused
-			style: [ :aStyle | aStyle effect: BrGlamorousFocusedShadowEffect new ];
+			style: [ :aStyle :aTheme | 
+				aStyle
+					effect: (BrGlamorousFocusedShadowEffect new
+							copyWithColor: aTheme default focusedShadowColor) ];
 		when: aHoverState
-			style: [ :aStyle | aStyle effect: BrGlamorousShadowEffect new ]
+			style: [ :aStyle :aTheme | 
+				aStyle
+					effect: (BrGlamorousShadowEffect new copyWithColor: aTheme default defaultShadowColor) ]
 ]
