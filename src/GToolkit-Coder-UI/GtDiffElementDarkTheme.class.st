@@ -19,5 +19,6 @@ GtDiffElementDarkTheme >> initializeConstants [
 	self constantAt: #borderColor put: BrAntColors gray8.
 	self constantAt: #editorBorderColor put: BrAntColors gray8.
 	self constantAt: #editorBackgroundColor put: BrAntColors gray9.
+	self constantAt: #selectedBorderColor put: BrGlamorousColors primaryBorderColor.
 	self constantAt: #labelForegroundColor put: BrAntColors gray6
 ]
