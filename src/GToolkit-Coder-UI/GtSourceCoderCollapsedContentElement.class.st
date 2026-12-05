@@ -90,9 +90,9 @@ GtSourceCoderCollapsedContentElement >> newLabel [
 		id: GtSourceCoderCollapsedTextId;
 		editorMeasurement;
 		bold;
-		glamorousCodeFont;
+		defaultFont: self theme editor defaultCodeFont;
 		foreground: self theme label defaultTextForeground;
-		withAsyncPromiseDo: [ :anElementPromise |
+		withAsyncPromiseDo: [ :anElementPromise | 
 			anElementPromise
 				whenSuccess: [ :aLabel :aText | aLabel text: aText asRopedText ];
 				whenError: [ :aLabel :anError | aLabel text: anError printString asRopedText ];

@@ -88,10 +88,7 @@ GtCoderExpanderWithoutShadowAptitude >> initialize [
 	padding := BlInsets all: 4.
 
 
-	toggle := self newToggle.
-
-	sidebar := self newSidebar.
-	sidebar addChild: toggle.
+	self initializeSidebar.
 
 	container := BlElement new
 			padding: self padding;
@@ -108,23 +105,53 @@ GtCoderExpanderWithoutShadowAptitude >> initialize [
 					aStyle
 						border: (BlBorder paint: self borderFocusedPaint width: self expandedBorderWidth) ]).
 
-	self
-		add: (BrLazyStyleCommonAptitude new
-				@ sidebar;
-				default: [ :aStyle :aTheme | 
-					aStyle
-						background: self borderPaint;
-						hExact: (aTheme button expanderWidth blocResolveNumberForTheme: aTheme) ];
-				focused: [ :aStyle :aTheme | 
-					aStyle
-						background: (borderFocusedPaint ifNil: [ aTheme button focusedFadedBackgroundColor ]) ]).
-
 	self addChangeAddChildAs: #(sidebar) with: [ sidebar ].
 	self addChangeAddChildAs: #(content) with: [ container ].
 	self addChangeProperty: #(widget layout) with: [ BlLinearLayout horizontal ].
 	self
 		addChangeProperty: #(widget geometry)
 		with: [ BlRoundedRectangleGeometry cornerRadius: self cornerRadius ]
+]
+
+{ #category : #initialization }
+GtCoderExpanderWithoutShadowAptitude >> initializeSidebar [
+	| aMainBar aSecondBar |
+	toggle := self newToggle.
+	aMainBar := BlElement new
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical matchParent.
+				c linear weight: 1 ];
+			preventMeAndChildrenMouseEvents;
+			yourself.
+	aSecondBar := BlElement new
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical exact: 2.
+				c margin: (BlInsets top: 1 bottom: 0) ];
+			preventMeAndChildrenMouseEvents;
+			visibility: BlVisibility gone;
+			yourself.
+	toggle addChild: aMainBar as: #mainBar.
+	toggle addChild: aSecondBar.
+
+	sidebar := self newSidebar.
+	sidebar addChild: toggle.
+	self
+		add: (BrLazyStyleCommonAptitude new
+				@ sidebar;
+				default: [ :aStyle :aTheme | aStyle hExact: (aTheme button expanderWidth blocResolveNumberForTheme: aTheme) ]);
+		add: (BrLazyStyleCommonAptitude new
+				@ [ {aMainBar.
+						aSecondBar} ];
+				default: [ :aStyle | aStyle background: self borderPaint ];
+				focused: [ :aStyle :aTheme | 
+					aStyle
+						background: (borderFocusedPaint ifNil: [ aTheme button focusedFadedBackgroundColor ]) ]);
+		add: (BrLazyStyleCommonAptitude new
+				@ aSecondBar;
+				default: [ :aStyle | aStyle gone ];
+				collapsed: [ :aStyle | aStyle visible ])
 ]
 
 { #category : #'private - instance creation' }
@@ -158,12 +185,8 @@ GtCoderExpanderWithoutShadowAptitude >> newSidebar [
 GtCoderExpanderWithoutShadowAptitude >> newToggle [
 	^ BlElement new
 		id: GtSourceCoderExpanderToggleId;
-		layout: BlLinearLayout horizontal;
-		padding: (BlInsets
-				top: 4
-				left: 0
-				bottom: 4
-				right: 0);
+		layout: BlLinearLayout vertical;
+		clipChildren: true;
 		constraintsDo: [ :c | 
 			c horizontal matchParent.
 			c vertical matchParent ];
