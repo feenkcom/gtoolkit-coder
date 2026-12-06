@@ -17,7 +17,7 @@ GtCoderSearchReplaceTextElementExamples >> replaceAllByButton [
 	aScripter := self scripterWithSearch: 'a' replace: 'b'.
 	(aScripter click)
 		label: 'Click replace all';
-		onChildNamed: #replaceAll;
+		id: #replaceAll;
 		play.
 	self assert: (self sourceStringOf: aScripter) equals: 'b := 1. b + b'.
 	^aScripter
@@ -31,7 +31,7 @@ GtCoderSearchReplaceTextElementExamples >> replaceAllByShortcut [
 	(aScripter shortcut)
 		label: 'Replace all with primary+Return';
 		combination: BlKeyCombination primaryReturn;
-		onChildNamed: #replace;
+		id: #replace;
 		play.
 	self assert: (self sourceStringOf: aScripter) equals: 'b := 1. b + b'.
 	^aScripter
@@ -44,7 +44,7 @@ GtCoderSearchReplaceTextElementExamples >> replaceAllWithEmptyReplacement [
 	aScripter := self scripterWithSearch: ' + a' replace: ''.
 	(aScripter click)
 		label: 'Click replace all';
-		onChildNamed: #replaceAll;
+		id: #replaceAll;
 		play.
 	self assert: (self sourceStringOf: aScripter) equals: 'a := 1. a'.
 	^aScripter
@@ -57,7 +57,7 @@ GtCoderSearchReplaceTextElementExamples >> replaceAllWithoutMatch [
 	aScripter := self scripterWithSearch: 'zzz' replace: 'b'.
 	(aScripter click)
 		label: 'Click replace all';
-		onChildNamed: #replaceAll;
+		id: #replaceAll;
 		play.
 	self assert: (self sourceStringOf: aScripter) equals: 'a := 1. a + a'.
 	^aScripter
@@ -99,12 +99,12 @@ GtCoderSearchReplaceTextElementExamples >> tabMovesFocusFromReplaceToSearch [
 	(aScripter shortcut)
 		label: 'Tab in replace field';
 		combination: BlKeyCombination tab;
-		onChildNamed: #replace;
+		id: #replace;
 		play.
 	(aScripter assert)
 		label: 'Search field is focused';
 		satisfies: [:anEditor | anEditor isFocused];
-		onChildNamed: #pattern;
+		id: #pattern;
 		play.
 	^aScripter
 ]
@@ -117,12 +117,12 @@ GtCoderSearchReplaceTextElementExamples >> tabMovesFocusFromSearchToReplace [
 	(aScripter shortcut)
 		label: 'Tab in search field';
 		combination: BlKeyCombination tab;
-		onChildNamed: #pattern;
+		id: #pattern;
 		play.
 	(aScripter assert)
 		label: 'Replace field is focused';
 		satisfies: [:anEditor | anEditor isFocused];
-		onChildNamed: #replace;
+		id: #replace;
 		play.
 	^aScripter
 ]
