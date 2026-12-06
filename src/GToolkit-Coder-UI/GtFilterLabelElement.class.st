@@ -78,9 +78,11 @@ GtFilterLabelElement >> initializeStyling [
 		addAptitude: (BrLazyStyleCommonAptitude new
 				default: [ :aStyle :aTheme | 
 					aStyle geometry: (BlRoundedRectangleGeometry cornerRadius: 4).
-					aStyle background: aTheme status neutralBackgroundColor ];
-				hovered: [ :aStyle :aTheme | aStyle background: aTheme status neutralBackgroundColor darker ];
-				focused: [ :aStyle :aTheme | aStyle border: (BlBorder paint: aTheme editor focusedBorderColor width: 1) ])
+					aStyle background: aTheme button fadedBackgroundColor ];
+				hovered: [ :aStyle :aTheme | aStyle background: aTheme button hoveredFadedBackgroundColor ];
+				focused: [ :aStyle :aTheme | 
+					aStyle background: aTheme button focusedFadedBackgroundColor".
+					aStyle border: (BlBorder paint: aTheme button focusedFadedBackgroundColor width: 1)" ])
 ]
 
 { #category : #'event handling' }
