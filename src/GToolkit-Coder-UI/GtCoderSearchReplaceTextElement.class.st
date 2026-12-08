@@ -18,6 +18,15 @@ GtCoderSearchReplaceTextElement >> initialize [
 ]
 
 { #category : #initialization }
+GtCoderSearchReplaceTextElement >> initializeInputFieldElement [
+	super initializeInputFieldElement.
+	search
+		text: ('' asRopedText
+				attribute: (BrGhostTextAttribute
+						for: ('find' asRopedText glamorousRegularFontAndSize foreground: Color lightGray)))
+]
+
+{ #category : #initialization }
 GtCoderSearchReplaceTextElement >> initializeReplaceAllElement [
 	replaceAll := (BrButton new)
 				beTinySize;
@@ -35,27 +44,33 @@ GtCoderSearchReplaceTextElement >> initializeReplaceAllElement [
 
 { #category : #initialization }
 GtCoderSearchReplaceTextElement >> initializeReplaceElement [
-	replace := (BrEditor new)
-				hMatchParent;
-				vFitContent;
-				inputFilter: BrTextEditorNoLineBreakInputFilter new;
-				aptitude: BrGlamorousRegularEditorAptitude new;
-				constraintsDo: [:c | c linear vertical alignCenter].
-	search addShortcut: ((BlShortcutWithAction new)
+	replace := BrEditor new
+			hMatchParent;
+			vFitContent;
+			inputFilter: BrTextEditorNoLineBreakInputFilter new;
+			aptitude: BrGlamorousRegularEditorAptitude new;
+			text: ('' asRopedText
+					attribute: (BrGhostTextAttribute
+							for: ('replace' asRopedText glamorousRegularFontAndSize foreground: Color lightGray)));
+			constraintsDo: [ :c | c linear vertical alignCenter ].
+	search
+		addShortcut: (BlShortcutWithAction new
 				name: 'Focus on replace';
 				description: 'Focus on replace field';
 				combination: BlKeyCombination tab;
-				action: [:anEvent | replace requestFocus]).
-	replace addShortcut: ((BlShortcutWithAction new)
+				action: [ :anEvent | replace requestFocus ]).
+	replace
+		addShortcut: (BlShortcutWithAction new
 				name: 'Focus on search';
 				description: 'Focus on search field';
 				combination: BlKeyCombination tab;
-				action: [:anEvent | search requestFocus]).
-	replace addShortcut: ((BlShortcutWithAction new)
+				action: [ :anEvent | search requestFocus ]).
+	replace
+		addShortcut: (BlShortcutWithAction new
 				name: 'Replace all occurences';
 				description: 'Replace all occurences in the text';
 				combination: BlKeyCombination primaryReturn;
-				action: [:anEvent | self onReplaceAllOccurenceEvent: anEvent])
+				action: [ :anEvent | self onReplaceAllOccurenceEvent: anEvent ])
 ]
 
 { #category : #initialization }

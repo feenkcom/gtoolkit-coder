@@ -11,6 +11,29 @@ GtCoderSearchReplaceTextElementExamples >> coderViewModel [
 ]
 
 { #category : #examples }
+GtCoderSearchReplaceTextElementExamples >> ghostTexts [
+	<gtExample>
+	| anElement |
+	anElement := self searchReplaceElement.
+	{#pattern -> 'find'.
+		#replace -> 'replace'}
+		do: [ :anAssociation | 
+			| anEditor ghostAttributes aLabel |
+			anEditor := anElement childNamed: anAssociation key.
+			self assert: anEditor text isEmpty.
+			ghostAttributes := OrderedCollection new.
+			anEditor text
+				attributesDo: [ :attributes | 
+					ghostAttributes
+						addAll: (attributes select: [ :each | each isKindOf: BrGhostTextAttribute ]) ].
+			self assert: ghostAttributes size equals: 1.
+			aLabel := ghostAttributes first doAffect: nil in: anEditor.
+			self assert: aLabel text asString equals: anAssociation value.
+			self assert: aLabel isVisible ].
+	^ BlScripter new element: anElement
+]
+
+{ #category : #examples }
 GtCoderSearchReplaceTextElementExamples >> replaceAllByButton [
 	<gtExample>
 	| aScripter |
