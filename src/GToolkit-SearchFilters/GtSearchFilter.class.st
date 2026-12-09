@@ -29,6 +29,18 @@ GtSearchFilter class >> allSearchFilters [
 						ifNotNil: [ filter ] ] ]) reject: #isNil
 ]
 
+{ #category : #accessing }
+GtSearchFilter class >> filterDescriptorMethod [
+	<return: #CompiledMethod or: nil>
+	| aMethod aClass |
+	aClass := self classSide.
+	aMethod := aClass lookupSelector: #filterDescriptor2For:.
+	(aMethod isNil
+		or: [ aMethod = (GtSearchFilter class >> #filterDescriptor2For:) ])
+		ifTrue: [ aMethod := aClass lookupSelector: #globalFilterDescriptor2 ].
+	^ aMethod
+]
+
 { #category : #'logical operations' }
 GtSearchFilter >> & aFilter [
 	^ GtSearchIntersectionFilter forFilter: self filter: aFilter
