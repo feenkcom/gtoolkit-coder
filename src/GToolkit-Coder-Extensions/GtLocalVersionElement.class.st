@@ -85,36 +85,21 @@ GtLocalVersionElement >> localVersion: aLocalVersion [
 
 { #category : #accessing }
 GtLocalVersionElement >> updateContent [
-	| currentContent previousContent change styler |
-	previousContent := localVersion previousSourceCode.
-	currentContent := localVersion sourceCode.
-
 	content removeChildren.
-
-	change := GtDiffBuilder
-			computeDifferencesFrom: previousContent 
-			to: currentContent
-			using: GtSmaCCDiffSplitter forPharo.
-	styler := GtCodeDiffRBTextStyler new.
-
 	content
 		addChild: (BrLabel new
 				aptitude: BrGlamorousLabelAptitude;
 				text: 'Version at ' , localVersion timeStamp printToSeconds);
-		addChild: (GtDiffElementWithLabelStencil new
-				fromLabelText: 'Previous';
-				toLabelText: 'Changed';
-				change: change;
-				styler: styler) create;
+		addChild: localVersion previousDiffElement;
 		addChild: (BrFrame new
-			fitContent;
-			padding: (BlInsets left: 5);
-			addChild: (BrButton new
-				icon: BrGlamorousVectorIcons accept;
-				id:BlLocalVersionAcceptVersionButtonId;
-				label: 'Use this version';
-				aptitude: BrGlamorousButtonWithIconAptitude;
-				action: [ :aButton | localVersion loadChange ]))
+				fitContent;
+				padding: (BlInsets left: 5);
+				addChild: (BrButton new
+						icon: BrGlamorousVectorIcons accept;
+						id: BlLocalVersionAcceptVersionButtonId;
+						label: 'Use this version';
+						aptitude: BrGlamorousButtonWithIconAptitude;
+						action: [ :aButton | localVersion loadChange ]))
 ]
 
 { #category : #accessing }
