@@ -25,6 +25,24 @@ GtLocalVersion >> currentSourceCodeInImage [
 			aMethod sourceCode ]
 ]
 
+{ #category : #private }
+GtLocalVersion >> diffFrom: beforeSource to: afterSource fromLabel: beforeLabel toLabel: afterLabel [
+	(currentMethod respondsTo: #gtMethodDiffFrom:to:fromLabel:toLabel:)
+		ifTrue: [ ^ currentMethod
+				gtMethodDiffFrom: beforeSource
+				to: afterSource
+				fromLabel: beforeLabel
+				toLabel: afterLabel ].
+	^ (GtDiffElementWithLabelStencil new
+		fromLabelText: beforeLabel;
+		toLabelText: afterLabel;
+		change: (GtDiffBuilder
+				computeDifferencesFrom: beforeSource
+				to: afterSource
+				using: GtSmaCCDiffSplitter forPharo);
+		styler: GtCodeDiffRBTextStyler new) create
+]
+
 { #category : #'gt - extensions' }
 GtLocalVersion >> gtActionLoadVersionFor: anAction [
 	<gtAction>
@@ -35,49 +53,23 @@ GtLocalVersion >> gtActionLoadVersionFor: anAction [
 { #category : #'gt - extensions' }
 GtLocalVersion >> gtViewDiffWithInImageCodeFor: aView [
 	<gtView>
-	
-	^ aView explicit 
+	^ aView explicit
 		title: 'Diff (current)';
 		priority: 10;
-		stencil: [ 
-			| change styler |
-
-			change := GtDiffBuilder
-				computeDifferencesFrom: self sourceCode 
+		stencil: [ self
+				diffFrom: self sourceCode
 				to: self currentSourceCodeInImage
-				using: GtSmaCCDiffSplitter forPharo.
-				
-			styler := GtCodeDiffRBTextStyler new.
-
-			GtDiffElementWithLabelStencil new
-				fromLabelText: 'Version';
-				toLabelText: 'Image';
-				change: change;
-				styler: styler ] 
+				fromLabel: 'Version'
+				toLabel: 'Image' ]
 ]
 
 { #category : #'gt - extensions' }
 GtLocalVersion >> gtViewDiffWithPreviousFor: aView [
 	<gtView>
-	
-	^ aView explicit 
+	^ aView explicit
 		title: 'Diff';
 		priority: 5;
-		stencil: [ 
-			| change styler |
-
-			change := GtDiffBuilder
-				computeDifferencesFrom: self previousSourceCode 
-				to: self sourceCode
-				using: GtSmaCCDiffSplitter forPharo.
-				
-			styler := GtCodeDiffRBTextStyler new.
-
-			GtDiffElementWithLabelStencil new
-				fromLabelText: 'Previous';
-				toLabelText: 'Changed';
-				change: change;
-				styler: styler ] 
+		stencil: [ self previousDiffElement ]
 ]
 
 { #category : #initialization }
@@ -90,6 +82,15 @@ GtLocalVersion >> initializeWithChange: aChangeRecord previousChange: aPreviousC
 { #category : #actions }
 GtLocalVersion >> loadChange [ 
 	^ changeRecord gtLoadWithUndo
+]
+
+{ #category : #accessing }
+GtLocalVersion >> previousDiffElement [
+	^ self
+		diffFrom: self previousSourceCode
+		to: self sourceCode
+		fromLabel: 'Previous'
+		toLabel: 'Changed'
 ]
 
 { #category : #accessing }
