@@ -261,13 +261,11 @@ GtCoderNavigationBasicPackagesTagsClassesElement >> renamePackageTag: aPackageTa
 
 { #category : #'api - package reselections' }
 GtCoderNavigationBasicPackagesTagsClassesElement >> reselectPackageOrTag: aSelectedPackageOrTag afterRemovalOfPackageNamed: aRemovedPackageOrTagName [
-	aSelectedPackageOrTag ifNotNil: [ 
-		self deselectPackages.
-		aSelectedPackageOrTag name = aRemovedPackageOrTagName
-			ifTrue: [ 
-				self hideClassList ]
-			ifFalse: [ 
-				self selectPackageOrTag: aSelectedPackageOrTag ] ]
+	aSelectedPackageOrTag
+		ifNotNil: [ self deselectPackages.
+			(aSelectedPackageOrTag name sameContentAs: aRemovedPackageOrTagName)
+				ifTrue: [ self hideClassList ]
+				ifFalse: [ self selectPackageOrTag: aSelectedPackageOrTag ] ]
 ]
 
 { #category : #'api - package reselections' }
