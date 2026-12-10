@@ -17,6 +17,11 @@ GtSourceCoderBrowseBehaviorShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default browseBehaviorShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderBrowseBehaviorShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderBrowseBehaviorShortcut >> name [
 	^ 'Browse behavior'

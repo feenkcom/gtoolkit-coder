@@ -17,6 +17,11 @@ GtSourceCoderSelectStatementUpShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default selectStatementUpShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderSelectStatementUpShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderSelectStatementUpShortcut >> name [
 	^ 'Selection statement up'

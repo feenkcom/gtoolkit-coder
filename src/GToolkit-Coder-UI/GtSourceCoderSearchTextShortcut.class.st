@@ -17,6 +17,11 @@ GtSourceCoderSearchTextShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default searchTextShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderSearchTextShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderSearchTextShortcut >> name [
 	^ 'Search'

@@ -42,6 +42,20 @@ GtSourceCoderViewModel >> debugIt: aTextInterval [
 ]
 
 { #category : #'api - actions' }
+GtSourceCoderViewModel >> debugOnFailDo: anEvaluationFailBlock [
+	| context interval |
+	context := self evaluationContext.
+	self selection isEmpty
+		ifTrue: [ context all ]
+		ifFalse: [ interval := self selectedTextInterval.
+			context from: interval first to: interval last ].
+	^ self coderModel
+		debug: self coderModel currentSourceString
+		inContext: context
+		onFailDo: anEvaluationFailBlock
+]
+
+{ #category : #'api - actions' }
 GtSourceCoderViewModel >> discardChanges [
 	self coder discardChanges
 ]

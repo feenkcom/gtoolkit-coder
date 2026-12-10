@@ -18,6 +18,11 @@ GtSourceCoderPrintItShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default printItShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderPrintItShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #evaluation }
 GtSourceCoderPrintItShortcut >> performOnEditor: aBrTextEditor element: aBrEditorElement coderViewModel: aGtSourceCoderViewModel dueTo: aShortcutEvent [
 	GtCoderExecutionContextVariable

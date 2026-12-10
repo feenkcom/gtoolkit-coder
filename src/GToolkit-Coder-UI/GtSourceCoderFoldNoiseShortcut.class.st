@@ -17,6 +17,11 @@ GtSourceCoderFoldNoiseShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default foldNoiseShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderFoldNoiseShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderFoldNoiseShortcut >> name [
 	^ 'Fold Noise'

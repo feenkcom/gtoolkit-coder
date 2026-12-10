@@ -17,6 +17,11 @@ GtSourceCoderDebugShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default debugShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderDebugShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderDebugShortcut >> name [
 	^ 'Debug'
@@ -26,5 +31,7 @@ GtSourceCoderDebugShortcut >> name [
 GtSourceCoderDebugShortcut >> performOnEditor: aBrTextEditor element: aBrEditorElement coderViewModel: aSourceCoderViewModel dueTo: aShortcutEvent [
 	GtCoderExecutionContextVariable
 		element: aBrEditorElement
-		do: [ aSourceCoderViewModel debug ]
+		do: [ (aBrEditorElement respondsTo: #debugWithCoderViewModel:)
+				ifTrue: [ aBrEditorElement debugWithCoderViewModel: aSourceCoderViewModel ]
+				ifFalse: [ aSourceCoderViewModel debug ] ]
 ]

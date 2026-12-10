@@ -17,6 +17,11 @@ GtSourceCoderBrowseImplementorsShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default browseImplementorsShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderBrowseImplementorsShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderBrowseImplementorsShortcut >> name [
 	^ 'Browse implementors'

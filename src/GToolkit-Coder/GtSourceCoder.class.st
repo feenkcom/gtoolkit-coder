@@ -29,24 +29,33 @@ GtSourceCoder >> debug [
 
 { #category : #'private - actions' }
 GtSourceCoder >> debug: aSourceStringOrBlock inContext: aGtSourceCoderEvaluationContext [
-	| aSourceString aSourceInterval aCompleteSourceString |
+	self
+		debug: aSourceStringOrBlock
+		inContext: aGtSourceCoderEvaluationContext
+		onFailDo: [ self error: 'Failed to debug' ]
+]
 
-	self critical: [
-		aCompleteSourceString := aSourceStringOrBlock isClosure
-			ifTrue: [ aSourceStringOrBlock cull: self ]
-			ifFalse: [ aSourceStringOrBlock ].
-		aSourceString := aGtSourceCoderEvaluationContext sourceInterval computeSourceString: aCompleteSourceString.
-		aSourceInterval := aGtSourceCoderEvaluationContext sourceInterval computeSourceInterval: aCompleteSourceString. ].
+{ #category : #'private - actions' }
+GtSourceCoder >> debug: aSourceStringOrBlock inContext: aGtSourceCoderEvaluationContext onFailDo: anEvaluationFailBlock [
+	| aSourceString aSourceInterval aCompleteSourceString |
+	self
+		critical: [ aCompleteSourceString := aSourceStringOrBlock isClosure
+					ifTrue: [ aSourceStringOrBlock cull: self ]
+					ifFalse: [ aSourceStringOrBlock ].
+			aSourceString := aGtSourceCoderEvaluationContext sourceInterval
+					computeSourceString: aCompleteSourceString.
+			aSourceInterval := aGtSourceCoderEvaluationContext sourceInterval
+					computeSourceInterval: aCompleteSourceString ].
 
 	aGtSourceCoderEvaluationContext
 		sourceString: aCompleteSourceString;
 		evaluatedSourceString: aSourceString;
 		evaluatedInterval: aSourceInterval.
 
-	self
+	^ self
 		primitiveDebug: aSourceString
 		inContext: aGtSourceCoderEvaluationContext
-		onFailDo: [ self error: 'Failed to debug' ]
+		onFailDo: anEvaluationFailBlock
 ]
 
 { #category : #'api - actions' }
