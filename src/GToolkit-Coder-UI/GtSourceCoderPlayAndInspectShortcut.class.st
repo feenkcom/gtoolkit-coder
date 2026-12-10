@@ -17,6 +17,11 @@ GtSourceCoderPlayAndInspectShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default playAndInspectShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderPlayAndInspectShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderPlayAndInspectShortcut >> name [
 	^ 'Save, play and inspect'

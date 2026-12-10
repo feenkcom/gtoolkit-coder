@@ -40,6 +40,11 @@ GtSourceCoderShortcut >> forEditor: aBrTextEditor selectionIntervalDo: aSelectio
 				aCursorTextPositionBlock value: aTextPosition ] ]
 ]
 
+{ #category : #testing }
+GtSourceCoderShortcut >> isSafeForReadOnlyEditor [
+	^ false
+]
+
 { #category : #evaluation }
 GtSourceCoderShortcut >> performOnEditor: aBrTextEditor element: aBrEditorElement coder: aGtSourceCoder dueTo: aShortcutEvent requesterObject: aRequester [
 	self subclassResponsibility

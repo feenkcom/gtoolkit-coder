@@ -17,6 +17,11 @@ GtSourceCoderPlayShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default playShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderPlayShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderPlayShortcut >> name [
 	^ 'Save and play'

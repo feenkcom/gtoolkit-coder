@@ -17,6 +17,11 @@ GtSourceCoderBrowseReferencesShortcut >> initialize [
 	self coderShortcutId: GtCoderShortcutIds default browseReferencesShortcutId
 ]
 
+{ #category : #testing }
+GtSourceCoderBrowseReferencesShortcut >> isSafeForReadOnlyEditor [
+	^ true
+]
+
 { #category : #accessing }
 GtSourceCoderBrowseReferencesShortcut >> name [
 	^ 'Browse references'
