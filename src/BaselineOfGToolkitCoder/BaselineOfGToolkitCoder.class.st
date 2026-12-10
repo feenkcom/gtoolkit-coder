@@ -37,25 +37,25 @@ BaselineOfGToolkitCoder >> baseline: spec [
 				spec repository: 'github://feenkcom/pharo-futures:v0.6.174/src' ].
 		spec
 			baseline: 'GToolkitBasicUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.82/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.83/src' ].
 		spec
 			baseline: 'GToolkitAnnouncerUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.82/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.83/src' ].
 		spec
 			baseline: 'GToolkitNotifications' with: [
-				spec repository: 'github://feenkcom/gtoolkit-notifications:v0.7.215/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-notifications:v0.7.216/src' ].
 		spec
 			baseline: 'GToolkitPager' with: [
-				spec repository: 'github://feenkcom/gtoolkit-pager:v0.9.257/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-pager:v0.9.258/src' ].
 		spec
 			baseline: 'GToolkitCompleter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.215/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.216/src' ].
 		spec
 			baseline: 'GToolkit4Magritte' with: [
-				spec repository: 'github://feenkcom/gt4magritte:v0.7.218/src' ].
+				spec repository: 'github://feenkcom/gt4magritte:v0.7.219/src' ].
 		spec
 			baseline: 'GToolkitEditor' with: [
-				spec repository: 'github://feenkcom/gtoolkit-editor:v0.6.119/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-editor:v0.6.120/src' ].
 
 		spec package: 'GToolkit-VariableBindings'.
 		spec package: 'GToolkit-SearchFilters' with: [
