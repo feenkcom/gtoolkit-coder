@@ -30,6 +30,11 @@ GtCoderContextMenuAction >> hoverAction: aBlock [
 	hoverAction := aBlock
 ]
 
+{ #category : #testing }
+GtCoderContextMenuAction >> isSafeForReadOnlyEditor [
+	^ self propertyAt: #isSafeForReadOnlyEditor ifAbsent: [ false ]
+]
+
 { #category : #accessing }
 GtCoderContextMenuAction >> leaveAction [
 	^ leaveAction
@@ -38,4 +43,19 @@ GtCoderContextMenuAction >> leaveAction [
 { #category : #accessing }
 GtCoderContextMenuAction >> leaveAction: aBlock [
 	leaveAction := aBlock
+]
+
+{ #category : #testing }
+GtCoderContextMenuAction >> requiresSelectionInReadOnlyEditor [
+	^ self propertyAt: #requiresSelectionInReadOnlyEditor ifAbsent: [ false ]
+]
+
+{ #category : #accessing }
+GtCoderContextMenuAction >> requiresSelectionInReadOnlyEditor: aBoolean [
+	self propertyAt: #requiresSelectionInReadOnlyEditor put: aBoolean
+]
+
+{ #category : #accessing }
+GtCoderContextMenuAction >> safeForReadOnlyEditor: aBoolean [
+	self propertyAt: #isSafeForReadOnlyEditor put: aBoolean
 ]

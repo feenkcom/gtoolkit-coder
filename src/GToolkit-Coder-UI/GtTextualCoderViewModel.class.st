@@ -407,6 +407,19 @@ GtTextualCoderViewModel >> contextMenuActions: theContextMenuActions [
 	self announce: GtTextualCoderViewModelContextMenuActionsChanged new
 ]
 
+{ #category : #'api - add-ons' }
+GtTextualCoderViewModel >> contextMenuItemsFutureFor: anEditorElement selecting: aFilter [
+	^ self addOnsFuture
+		map: [ :addOns | 
+			| actions |
+			actions := addOns contextMenuActions
+					, self computeContextMenuAstAddOns contextMenuActions.
+			(actions
+				select: [ :action | action title notNil and: [ aFilter value: action ] ])
+				collect: [ :action | action asBrMenuItemForCoderElement: anEditorElement ]
+				thenReject: #isNil ]
+]
+
 { #category : #'api - cursors' }
 GtTextualCoderViewModel >> cursors [
 	<return: #BrTextEditorCursor>
