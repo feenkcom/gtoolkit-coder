@@ -15,17 +15,21 @@ GtCoderMenuActionItemElement >> leaveOnEvent: anEvent [
 
 { #category : #'event handling' }
 GtCoderMenuActionItemElement >> onClick: anEvent element: anElement model: aButtonModel [
-	| aMenuModel aCoderAction |
+	| aMenuModel aCoderAction editorElement |
 	aMenuModel := self menuModel.
 	aMenuModel ifNil: [ ^ self ].
 	self leaveOnEvent: anEvent.
 	aCoderAction := aMenuModel coderContextMenuAction.
 	aCoderAction ifNil: [ ^ self ].
-	aCoderAction action ifNotNil: [ :anAction | 
-		anAction gtValueWithArgs: {
-			aMenuModel textualCoderEditorElement textualCoderViewModel.
-			aMenuModel textualCoderEditorElement.
-			anEvent } ].
+	editorElement := aMenuModel textualCoderEditorElement.
+	((editorElement respondsTo: #allowsContextMenuAction:) not
+		or: [ editorElement allowsContextMenuAction: aCoderAction ])
+		ifTrue: [ aCoderAction action
+				ifNotNil: [ :action | 
+					action
+						gtValueWithArgs: {editorElement textualCoderViewModel.
+								editorElement.
+								anEvent} ] ].
 	aMenuModel hideOnClick ifTrue: [ aMenuModel hideAll ]
 ]
 

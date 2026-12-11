@@ -1,58 +1,63 @@
 Extension { #name : #GtTextualCoder }
 
 { #category : #'*GToolkit-Coder-AddOns' }
+GtTextualCoder >> addContextMenuItemFrom: aShortcut group: aGroup withId: anId shortcutKey: aShortcutKey to: addOns [
+	| action |
+	action := addOns
+			addContextMenuItem: aShortcut name
+			group: aGroup
+			action: [ :viewModel :editorElement | 
+				aShortcut
+					performOnEditor: editorElement editor
+					element: editorElement
+					dueTo: nil ]
+			id: anId
+			shortcutKey: aShortcutKey.
+	action
+		ifNotNil: [ action
+				safeForReadOnlyEditor: ((aShortcut respondsTo: #isSafeForReadOnlyEditor)
+						and: [ aShortcut isSafeForReadOnlyEditor ]) ].
+	^ action
+]
+
+{ #category : #'*GToolkit-Coder-AddOns' }
 GtTextualCoder >> addContextMenuItemFrom: shortcut group: menuGroup withId: menuId to: coderAddOns [
-	<return: #GtCoderContextMenuAction>
-	^ coderAddOns
-		addContextMenuItem: shortcut name
+	^ self
+		addContextMenuItemFrom: shortcut
 		group: menuGroup
-		action: [ :aCoderViewModel :anEditorElement | 
-			shortcut
-				performOnEditor: anEditorElement editor
-				element: anEditorElement
-				dueTo: nil ]
-		id: menuId
+		withId: menuId
 		shortcutKey: shortcut combinationForPlatform gtDisplayString
+		to: coderAddOns
 ]
 
 { #category : #'*GToolkit-Coder-AddOns' }
 GtTextualCoder >> addContextMenuItemFrom: shortcut withId: menuId to: coderAddOns [
-	<return: #GtCoderContextMenuAction>
-	^ coderAddOns
-		addContextMenuItem: shortcut name
-		action: [ :aCoderViewModel :anEditorElement | 
-			shortcut
-				performOnEditor: anEditorElement editor
-				element: anEditorElement
-				dueTo: nil ]
-		id: menuId
+	^ self
+		addContextMenuItemFrom: shortcut
+		group: nil
+		withId: menuId
 		shortcutKey: shortcut combinationForPlatform gtDisplayString
+		to: coderAddOns
 ]
 
 { #category : #'*GToolkit-Coder-AddOns' }
 GtTextualCoder >> addContextMenuItemWithNoShortcutFrom: shortcut group: menuGroup withId: menuId to: coderAddOns [
-	<return: #GtCoderContextMenuAction>
-	^ coderAddOns
-		addContextMenuItem: shortcut name
+	^ self
+		addContextMenuItemFrom: shortcut
 		group: menuGroup
-		action: [ :aCoderViewModel :anEditorElement | 
-			shortcut
-				performOnEditor: anEditorElement editor
-				element: anEditorElement
-				dueTo: nil ]
-		id: menuId
+		withId: menuId
+		shortcutKey: nil
+		to: coderAddOns
 ]
 
 { #category : #'*GToolkit-Coder-AddOns' }
 GtTextualCoder >> addContextMenuItemWithNoShortcutFrom: shortcut withId: menuId to: coderAddOns [
-	^ coderAddOns
-		addContextMenuItem: shortcut name
-		action: [ :aCoderViewModel :anEditorElement | 
-			shortcut
-				performOnEditor: anEditorElement editor
-				element: anEditorElement
-				dueTo: nil ]
-		id: menuId
+	^ self
+		addContextMenuItemFrom: shortcut
+		group: nil
+		withId: menuId
+		shortcutKey: nil
+		to: coderAddOns
 ]
 
 { #category : #'*GToolkit-Coder-AddOns' }
@@ -67,7 +72,11 @@ GtTextualCoder >> addCopyCutPasteContextMenuAddOnsAst: anAst to: coderAddOns [
 		addContextMenuItemFrom: BrEditorShortcut copy
 		group: BrMenuItemGroupConfiguration editing
 		withId: GtTextualCoderCopyContextMenuItemId
-		to: coderAddOns) ifNotNil: [ :anAction | anAction priority: 1000.02 ].
+		to: coderAddOns)
+		ifNotNil: [ :anAction | 
+			anAction
+				safeForReadOnlyEditor: true;
+				priority: 1000.02 ].
 	(self
 		addContextMenuItemFrom: BrEditorShortcut paste
 		group: BrMenuItemGroupConfiguration editing

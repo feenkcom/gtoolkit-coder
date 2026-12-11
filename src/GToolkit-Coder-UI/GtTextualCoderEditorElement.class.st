@@ -85,31 +85,14 @@ GtTextualCoderEditorElement >> computeTextForUpdateForTextChangedEvent: aGtTextu
 
 { #category : #'instance creation' }
 GtTextualCoderEditorElement >> createContextMenu [
-	"wait for the addons to be computed"
 	<return: #BrMenuItems>
-
-	| aMenu aMenuItemsFuture |
-	aMenu := BrMenuItems new.
-	aMenu beGroupedElementType.
-
-	aMenuItemsFuture := self textualCoderViewModel addOnsFuture
-			map: [ :theAddOns | 
-				| theItems theContextMenuAstAddons theMenuItems |
-				"extra context menu items that depend on ast and view model state such as selection"
-				theContextMenuAstAddons := self textualCoderViewModel
-						computeContextMenuAstAddOns.
-				theItems := theAddOns contextMenuActions, theContextMenuAstAddons contextMenuActions.
-				theItems := theItems reject: [ :e | e title isNil ].
-				
-				theMenuItems := theItems 
-					collect: [ :eachAction | eachAction asBrMenuItemForCoderElement: self ]
-					thenReject: #isNil.
-				
-				aMenu -> theMenuItems ].
-						
-	menuItemsElementFuture future: aMenuItemsFuture.
-
-	^ aMenu
+	| menu |
+	menu := BrMenuItems new beGroupedElementType.
+	menuItemsElementFuture
+		future: ((self textualCoderViewModel
+				contextMenuItemsFutureFor: self
+				selecting: [ :action | true ]) map: [ :items | menu -> items ]).
+	^ menu
 ]
 
 { #category : #initialization }
