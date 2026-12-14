@@ -36,6 +36,8 @@ BaselineOfGToolkitCoder >> baseline: spec [
 		do: [ spec
 				baseline: 'Futures'
 					with: [ spec repository: 'github://feenkcom/pharo-futures:main/src' ];
+				baseline: 'GToolkitUtility'
+					with: [ spec repository: 'github://feenkcom/gtoolkit-utility:main/src' ];
 				baseline: 'GToolkitBasicUtility'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-utility:main/src' ];
 				baseline: 'GToolkitAnnouncerUtility'
@@ -65,7 +67,7 @@ BaselineOfGToolkitCoder >> baseline: spec [
 							requires: #('Futures' 'GToolkitBasicUtility' 'GToolkitAnnouncerUtility' 'GToolkitPager' 'GToolkitCompleter' 'GToolkit-SearchFilters') ];
 				package: 'GToolkit-Coder-UI'
 					with: [ spec
-							requires: #('GToolkit-Coder' 'GToolkit-VariableBindings' 'GToolkitBasicUtility' 'GToolkitPager' 'GToolkitNotifications' 'GToolkit4Magritte' 'GToolkitEditor') ];
+							requires: #('GToolkit-Coder' 'GToolkit-VariableBindings' 'GToolkitBasicUtility' 'GToolkitUtility' 'GToolkitPager' 'GToolkitNotifications' 'GToolkit4Magritte' 'GToolkitEditor') ];
 				package: 'GToolkit-Coder-AddOns'
 					with: [ spec requires: #('GToolkit-Coder' 'GToolkit-Coder-UI') ];
 				package: 'GToolkit-Coder-Extensions'
