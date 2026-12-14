@@ -34,28 +34,31 @@ BaselineOfGToolkitCoder >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Futures' with: [
-				spec repository: 'github://feenkcom/pharo-futures:v0.6.174/src' ].
+				spec repository: 'github://feenkcom/pharo-futures:v0.6.175/src' ].
+		spec
+			baseline: 'GToolkitUtility' with: [
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.84/src' ].
 		spec
 			baseline: 'GToolkitBasicUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.83/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.84/src' ].
 		spec
 			baseline: 'GToolkitAnnouncerUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.83/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.84/src' ].
 		spec
 			baseline: 'GToolkitNotifications' with: [
-				spec repository: 'github://feenkcom/gtoolkit-notifications:v0.7.225/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-notifications:v0.7.226/src' ].
 		spec
 			baseline: 'GToolkitPager' with: [
-				spec repository: 'github://feenkcom/gtoolkit-pager:v0.9.270/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-pager:v0.9.271/src' ].
 		spec
 			baseline: 'GToolkitCompleter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.225/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.226/src' ].
 		spec
 			baseline: 'GToolkit4Magritte' with: [
-				spec repository: 'github://feenkcom/gt4magritte:v0.7.228/src' ].
+				spec repository: 'github://feenkcom/gt4magritte:v0.7.229/src' ].
 		spec
 			baseline: 'GToolkitEditor' with: [
-				spec repository: 'github://feenkcom/gtoolkit-editor:v0.6.132/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-editor:v0.6.133/src' ].
 
 		spec package: 'GToolkit-VariableBindings'.
 		spec package: 'GToolkit-SearchFilters' with: [
@@ -69,7 +72,7 @@ BaselineOfGToolkitCoder >> baseline: spec [
 		spec package: 'GToolkit-Coder' with: [
 			spec requires: #(#Futures #GToolkitBasicUtility #GToolkitAnnouncerUtility #GToolkitPager #GToolkitCompleter #'GToolkit-SearchFilters') ].
 		spec package: 'GToolkit-Coder-UI' with: [
-			spec requires: #(#'GToolkit-Coder' #'GToolkit-VariableBindings' #GToolkitBasicUtility #GToolkitPager #GToolkitNotifications #GToolkit4Magritte #GToolkitEditor) ].
+			spec requires: #(#'GToolkit-Coder' #'GToolkit-VariableBindings' #GToolkitBasicUtility #GToolkitUtility #GToolkitPager #GToolkitNotifications #GToolkit4Magritte #GToolkitEditor) ].
 		spec package: 'GToolkit-Coder-AddOns' with: [
 			spec requires: #(#'GToolkit-Coder' #'GToolkit-Coder-UI') ].
 		spec package: 'GToolkit-Coder-Extensions' with: [
