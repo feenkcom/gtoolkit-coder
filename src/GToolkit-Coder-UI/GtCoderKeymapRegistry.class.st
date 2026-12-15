@@ -203,3 +203,9 @@ GtCoderKeymapRegistry >> initializeBasicCombinations [
 		initializeShortcut: GtCoderShortcutIds default selectStatementUpShortcutId 
 		with: self defaultSelectStatementUpShortcutCombination.
 ]
+
+{ #category : #registration }
+GtCoderKeymapRegistry >> initializeInspectorShortcutCombinations [
+	<gtKeymapRegistration>
+	"GtViewCreatorShortcut has no fixed combination - not registered"
+]
