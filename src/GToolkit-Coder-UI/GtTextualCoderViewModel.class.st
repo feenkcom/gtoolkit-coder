@@ -193,6 +193,16 @@ GtTextualCoderViewModel >> allSavedAttributesForStyler: aStyler [
 	^ (self nodeAttributeMapForStyler: aStyler) values
 ]
 
+{ #category : #accessing }
+GtTextualCoderViewModel >> allowsFixItActions [
+	^ self optionAt: #allowsFixItActions ifAbsent: [ true ]
+]
+
+{ #category : #accessing }
+GtTextualCoderViewModel >> allowsFixItActions: aBoolean [
+	self optionAt: #allowsFixItActions put: aBoolean
+]
+
 { #category : #'api - text' }
 GtTextualCoderViewModel >> applyTextEditCommand: aTextEditCommand [
 	self announce: (GtTextualCoderViewModelTextEditCommandRequestAnnouncement new
