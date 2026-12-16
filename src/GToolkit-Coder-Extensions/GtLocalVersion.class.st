@@ -72,6 +72,11 @@ GtLocalVersion >> gtViewDiffWithPreviousFor: aView [
 		stencil: [ self previousDiffElement ]
 ]
 
+{ #category : #testing }
+GtLocalVersion >> hasPreviousVersion [
+	^ previousChangeRecord notNil
+]
+
 { #category : #initialization }
 GtLocalVersion >> initializeWithChange: aChangeRecord previousChange: aPreviousChangeRecord currentMethod: aMethod [ 
 	changeRecord := aChangeRecord.
@@ -82,6 +87,12 @@ GtLocalVersion >> initializeWithChange: aChangeRecord previousChange: aPreviousC
 { #category : #actions }
 GtLocalVersion >> loadChange [ 
 	^ changeRecord gtLoadWithUndo
+]
+
+{ #category : #actions }
+GtLocalVersion >> loadPreviousChange [
+	^ previousChangeRecord
+		ifNotNil: [ :aChangeRecord | aChangeRecord gtLoadWithUndo ]
 ]
 
 { #category : #accessing }
