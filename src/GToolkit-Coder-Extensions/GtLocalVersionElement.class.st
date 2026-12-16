@@ -61,7 +61,9 @@ GtLocalVersionElement >> initialize [
 
 { #category : #accessing }
 GtLocalVersionElement >> initializeContent [
-	content := BrVerticalFlow new matchParent
+	content := BrVerticalFlow new
+			hMatchParent;
+			vFitContent
 ]
 
 { #category : #accessing }
@@ -85,12 +87,15 @@ GtLocalVersionElement >> localVersion: aLocalVersion [
 
 { #category : #accessing }
 GtLocalVersionElement >> updateContent [
+	| diffElement |
 	content removeChildren.
+	diffElement := localVersion previousDiffElement.
+	diffElement constraintsDo: [ :c | c vertical fitContentLimited ].
 	content
 		addChild: (BrLabel new
 				aptitude: BrGlamorousLabelAptitude;
 				text: 'Version at ' , localVersion timeStamp printToSeconds);
-		addChild: localVersion previousDiffElement;
+		addChild: diffElement;
 		addChild: (BrFrame new
 				fitContent;
 				padding: (BlInsets left: 5);
