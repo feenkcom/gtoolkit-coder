@@ -89,14 +89,26 @@ Package >> gtDefinedTagsFor: aView context: aPhlowContext [
 
 { #category : #'*GToolkit-Coder-Extensions' }
 Package >> gtPackageCommentViewFor: aView context: aPhlowContext [
+	"The package comment is the comment of the package's manifest. When the manifest has one and Lepiter shows class comments (Behavior>>#gtCoderLepiterCommentsFor:), forward to it, so that its annotations are rendered; otherwise edit the comment as plain text, which creates the manifest when it is saved."
+
 	<gtPackageView>
+	| aPackage |
 	(aPhlowContext isKindOf: GtPhlowExecutionContext) ifFalse: [ ^ aView empty ].
 	aPhlowContext hasPackageCoder ifFalse: [ ^ aView empty ].
+	aPackage := aPhlowContext packageCoder package.
+	aPackage packageManifestOrNil
+		ifNotNil: [ :aManifest | 
+			(aManifest hasComment and: [ aManifest respondsTo: #gtCoderLepiterCommentsFor: ])
+				ifTrue: [ ^ aView forward
+						priority: 5;
+						title: 'Comment';
+						object: [ aManifest ];
+						view: #gtCoderLepiterCommentsFor: ] ].
 
 	^ aView textEditor
 		priority: 5;
 		title: 'Comment';
-		text: [ aPhlowContext packageCoder package packageComment ];
+		text: [ aPackage packageComment ];
 		actionButtonIcon: BrGlamorousVectorIcons accept
 			tooltip: 'Save package comment'
 			action: [ :aButton | 
@@ -106,6 +118,6 @@ Package >> gtPackageCommentViewFor: aView context: aPhlowContext [
 							ifNotNil: [ :aChild | 
 								aChild
 									childWithId: #editor
-									ifFound: [ :anEditor | aPhlowContext packageCoder package packageComment: anEditor text asString ]
+									ifFound: [ :anEditor | aPackage packageComment: anEditor text asString ]
 									ifNone: [  ] ] ] ]
 ]
