@@ -46,19 +46,19 @@ BaselineOfGToolkitCoder >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.90/src' ].
 		spec
 			baseline: 'GToolkitNotifications' with: [
-				spec repository: 'github://feenkcom/gtoolkit-notifications:v0.7.249/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-notifications:v0.7.250/src' ].
 		spec
 			baseline: 'GToolkitPager' with: [
-				spec repository: 'github://feenkcom/gtoolkit-pager:v0.9.300/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-pager:v0.9.301/src' ].
 		spec
 			baseline: 'GToolkitCompleter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.248/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.249/src' ].
 		spec
 			baseline: 'GToolkit4Magritte' with: [
-				spec repository: 'github://feenkcom/gt4magritte:v0.7.251/src' ].
+				spec repository: 'github://feenkcom/gt4magritte:v0.7.252/src' ].
 		spec
 			baseline: 'GToolkitEditor' with: [
-				spec repository: 'github://feenkcom/gtoolkit-editor:v0.6.160/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-editor:v0.6.161/src' ].
 
 		spec package: 'GToolkit-VariableBindings'.
 		spec package: 'GToolkit-SearchFilters' with: [
