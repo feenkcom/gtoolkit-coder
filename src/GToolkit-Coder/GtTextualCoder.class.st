@@ -268,6 +268,11 @@ GtTextualCoder >> ensureAst [
 	self astAsyncDo: [ :theAst | ]
 ]
 
+{ #category : #accessing }
+GtTextualCoder >> implicitVariableNames [
+	^ #()
+]
+
 { #category : #initialize }
 GtTextualCoder >> initialize [
 	super initialize.
